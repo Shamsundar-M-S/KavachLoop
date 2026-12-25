@@ -141,9 +141,13 @@ Time from impact to the alert screen: 10 seconds, then the 20-second cancel coun
 
 ## 7. Demo and pitch links
 
-- Demo video (2 minutes or less): add the Google Drive link here
-- Pitch deck: add the Google Drive link here
-- Idea document: add the Google Drive link here
+All files are in one Google Drive folder that anyone with the link can view: https://drive.google.com/drive/folders/1jeSvejLSHebb2QYBBkZHrlBP7O1o1JYX
+
+- Demo video (2 minutes or less): being recorded, link to be added here
+- Pitch deck: https://drive.google.com/file/d/1zMSL-J-Fym5ItB8FAM_mOfBawnhJvAJ7/view
+- Idea document: https://drive.google.com/file/d/1S0KSBzwHbn08L8fIBCxpSQJrI26NWgQJ/view
+- Teammate guide (download, run, test, record): https://drive.google.com/file/d/1UjX6UVgUGScVfe2Q3zyGjDs2V5--kNyD/view
+- Source code: https://github.com/Shamsundar-M-S/KavachLoop
 
 ## 8. Team
 
