@@ -57,7 +57,7 @@ phone motion sensor (25 to 60 readings a second) + GPS (about 1 a second)
 | `app/sw.js`, `app/manifest.webmanifest` | Lets the app install and open without internet. |
 | `tools/generate_logs.js` | Makes seeded simulated ride logs. |
 | `tools/evaluate.js` | Runs the detector on 500 simulated rides and writes `docs/results.md`. |
-| `tools/qa_test.js` | Clicks through every screen and path of the app in a headless page (65 checks). |
+| `tools/qa_test.js` | Clicks through every screen and path of the app in a headless page (67 checks). |
 | `docs/results.md` | Detector results table written by `tools/evaluate.js`. |
 | `docs/VIDEO_SCRIPT.md`, `docs/TEAM_RUN_GUIDE.md` | 2-minute demo video script and a short run guide for teammates. |
 | `docs/KavachLoop_Teammate_Guide.pdf` | Step-by-step guide for Windows: download, run, test and record the video. |
@@ -92,7 +92,7 @@ On the phone, open Settings (gear icon), add 1 to 3 contact numbers, switch to *
 npm install          # once: installs jsdom, used only by the QA test
 npm test             # runs both checks below
 npm run results      # 500 simulated rides, prints the results table (no install needed)
-npm run qa           # 65 checks: every screen, button, demo ride, settings, themes, offline and online routing
+npm run qa           # 67 checks: every screen, button, demo ride, settings, themes, offline and online routing
 ```
 
 To rebuild the sample data: `node tools/generate_logs.js` (rewrites `data/logs/`) and `node tools/make_demo_logs.js` (rewrites `app/demo-logs.js`).
