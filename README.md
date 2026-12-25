@@ -4,9 +4,6 @@ Crash detection, offline SOS and trauma-aware hospital routing for two-wheeler r
 
 Road Safety Hackathon 2027, IIT Madras (CoERS). Team Winners.
 
-**Demo video:** add the Google Drive link here
-**Pitch deck:** add the Google Drive link here
-
 ---
 
 ## 1. Theme and problem
@@ -59,15 +56,10 @@ phone motion sensor (25 to 60 readings a second) + GPS (about 1 a second)
 | `tools/evaluate.js` | Runs the detector on 500 simulated rides and writes `docs/results.md`. |
 | `tools/qa_test.js` | Clicks through every screen and path of the app in a headless page (67 checks). |
 | `docs/results.md` | Detector results table written by `tools/evaluate.js`. |
-| `docs/VIDEO_SCRIPT.md`, `docs/TEAM_RUN_GUIDE.md` | 2-minute demo video script and a short run guide for teammates. |
-| `docs/KavachLoop_Teammate_Guide.pdf` | Step-by-step guide for Windows: download, run, test and record the video. |
-| `docs/KavachLoop_Idea_Submission.pdf`, `docs/KavachLoop_Pitch_Deck.pdf` | Copies of the idea document and the pitch deck. |
 
 No server, no account and no model training. Everything runs on the phone.
 
 ## 4. Setup and run
-
-New to this? Open `docs/KavachLoop_Teammate_Guide.pdf` for every step on Windows, from download to recording the video.
 
 **Quick demo on a laptop (no install):**
 
@@ -139,17 +131,7 @@ Time from impact to the alert screen: 10 seconds, then the 20-second cancel coun
 - GPS can be weak under flyovers, at night in rural areas or in rain, so the map link may be off by tens of metres.
 - The trauma flag is a seed list and must be checked with the state before real use.
 
-## 7. Demo and pitch links
-
-All files are in one Google Drive folder that anyone with the link can view: https://drive.google.com/drive/folders/1jeSvejLSHebb2QYBBkZHrlBP7O1o1JYX
-
-- Demo video (2 minutes or less): being recorded, link to be added here
-- Pitch deck: https://drive.google.com/file/d/1zMSL-J-Fym5ItB8FAM_mOfBawnhJvAJ7/view
-- Idea document: https://drive.google.com/file/d/1S0KSBzwHbn08L8fIBCxpSQJrI26NWgQJ/view
-- Teammate guide (download, run, test, record): https://drive.google.com/file/d/1UjX6UVgUGScVfe2Q3zyGjDs2V5--kNyD/view
-- Source code: https://github.com/Shamsundar-M-S/KavachLoop
-
-## 8. Team
+## 7. Team
 
 Team Winners:
 
