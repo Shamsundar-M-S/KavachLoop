@@ -1,0 +1,15 @@
+{
+  "name": "kavachloop",
+  "version": "1.0.0",
+  "description": "Crash detection, offline SOS and trauma-aware hospital routing for two-wheeler riders (Road Safety Hackathon 2027, IIT Madras).",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "results": "node tools/evaluate.js 50",
+    "qa": "node tools/qa_test.js app",
+    "test": "node tools/evaluate.js 50 && node tools/qa_test.js app"
+  },
+  "devDependencies": {
+    "jsdom": "25.0.1"
+  }
+}
