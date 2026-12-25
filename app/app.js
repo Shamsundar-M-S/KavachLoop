@@ -157,13 +157,26 @@
   // slide to cancel
   const slider = $('slider'), knob = $('knob'); let drag = null;
   function resetKnob() { knob.style.left = '6px'; slider.setAttribute('aria-valuenow', 0); }
-  knob.addEventListener('pointerdown', e => { drag = { x: e.clientX, start: knob.offsetLeft }; knob.setPointerCapture(e.pointerId); });
-  knob.addEventListener('pointermove', e => {
-    if (!drag) return; const max = slider.clientWidth - knob.clientWidth - 6;
+  // Drag starts anywhere on the track, so a press just beside the knob still works.
+  function knobMax() { return slider.clientWidth - knob.clientWidth - 6; }
+  slider.addEventListener('pointerdown', e => {
+    e.preventDefault(); drag = { x: e.clientX, start: knob.offsetLeft, id: e.pointerId };
+    try { slider.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  slider.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return; const max = knobMax();
     const nx = Math.max(6, Math.min(max, drag.start + e.clientX - drag.x)); knob.style.left = nx + 'px';
     slider.setAttribute('aria-valuenow', Math.round((nx - 6) / (max - 6) * 100));
   });
-  knob.addEventListener('pointerup', () => { if (!drag) return; const max = slider.clientWidth - knob.clientWidth - 6; const done = knob.offsetLeft >= max - 8; drag = null; done ? cancelCrash() : resetKnob(); });
+  function endDrag(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    const done = e && e.type === 'pointerup' && knob.offsetLeft >= knobMax() - 8; drag = null;
+    if (done) { setTimeout(cancelCrash, 0); } else resetKnob();
+  }
+  slider.addEventListener('pointerup', endDrag);
+  slider.addEventListener('pointercancel', endDrag);
+  slider.addEventListener('lostpointercapture', e => { if (drag && e.pointerId === drag.id) endDrag(e); });
+  slider.addEventListener('click', e => e.stopPropagation());
   slider.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') cancelCrash(); });
 
   // ---------- SOS ----------
