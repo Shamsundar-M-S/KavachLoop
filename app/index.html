@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3A6FF7">
+<title>KavachLoop</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="phone">
+
+<!-- 1. HOME: one big ring -->
+<section id="home" class="screen active">
+  <header class="top">
+    <span class="brand">KavachLoop</span>
+    <div class="top-actions">
+      <button id="themeBtn" class="icon-btn" aria-label="Switch light or dark mode">◐</button>
+      <button id="settingsBtn" class="icon-btn" aria-label="Settings">⚙</button>
+    </div>
+  </header>
+  <div class="mode-switch" role="tablist">
+    <button id="modeDemo" class="seg active" role="tab">Demo ride</button>
+    <button id="modeLive" class="seg" role="tab">Live sensors</button>
+  </div>
+  <div id="demoPicker" class="picker">
+    <select id="demoSelect" aria-label="Choose a simulated ride"></select>
+    <label class="fast"><input type="checkbox" id="fastChk"> 2x speed</label>
+  </div>
+  <div class="ring-wrap">
+    <svg id="ring" viewBox="0 0 260 260" aria-hidden="true">
+      <circle class="ring-bg" cx="130" cy="130" r="112"/>
+      <circle id="ringFg" class="ring-fg" cx="130" cy="130" r="112"/>
+    </svg>
+    <div class="ring-text">
+      <div id="ringState" class="ring-state">READY</div>
+      <div id="ringSpeed" class="ring-speed">0</div>
+      <div class="ring-unit">km/h</div>
+      <div id="ringG" class="ring-g">1.0 g</div>
+    </div>
+  </div>
+  <canvas id="spark" width="600" height="90" aria-label="Live shock graph"></canvas>
+  <p id="statusLine" class="status-line">3 contacts. SMS ready. Works without internet.</p>
+  <button id="startBtn" class="btn primary big">Start ride</button>
+  <p id="hint" class="hint">Demo ride replays a simulated ride with sensor data. Live sensors uses this phone.</p>
+</section>
+
+<!-- 2. CRASH: full-screen takeover with slide to cancel -->
+<section id="crash" class="screen crash">
+  <div class="crash-title">CRASH DETECTED</div>
+  <div class="crash-sub">Are you okay?</div>
+  <div id="countNum" class="count-num">20</div>
+  <div id="countText" class="count-text">SOS goes out in 20 seconds</div>
+  <div id="crashWhy" class="crash-why"></div>
+  <div id="slider" class="slider" role="slider" aria-label="Slide to cancel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+    <div id="knob" class="knob">&raquo;</div>
+    <span class="slider-label">Slide to cancel</span>
+  </div>
+  <button id="sendNowBtn" class="link-btn">Send help now</button>
+</section>
+
+<!-- 3. SOS: step timeline -->
+<section id="sos" class="screen">
+  <header class="top"><span class="brand">KavachLoop</span><span class="sub">What happened</span></header>
+  <ol id="timeline" class="timeline"></ol>
+  <div class="sms-box">
+    <div class="sms-head">Message for your contacts</div>
+    <pre id="smsText" class="sms-text"></pre>
+  </div>
+  <div class="btn-row">
+    <a id="smsBtn" class="btn primary" href="#">Send SMS</a>
+    <a id="callBtn" class="btn danger" href="tel:108">Call 108</a>
+  </div>
+  <p class="hint">On a phone, this opens your messaging app with the message and numbers filled in. No internet needed.</p>
+  <p id="noRoute" class="hint"></p>
+  <button id="toRouteBtn" class="btn ghost">Go to trauma care</button>
+  <button id="imOkBtn" class="link-btn">I'm OK now, end alert</button>
+</section>
+
+<!-- 4. ROUTE: text directions, no map -->
+<section id="route" class="screen">
+  <header class="top"><button id="backBtn" class="icon-btn" aria-label="Back">‹</button><span class="sub">Go to trauma care</span></header>
+  <div class="best-card">
+    <div id="bestName" class="best-name"></div>
+    <div class="best-tag">Trauma care, 24x7</div>
+    <div id="bestEta" class="best-eta"></div>
+  </div>
+  <div id="nextStep" class="next-step"></div>
+  <ol id="steps" class="steps"></ol>
+  <p id="skipped" class="skipped"></p>
+  <p id="routeSource" class="hint"></p>
+  <div class="btn-row">
+    <a id="mapsBtn" class="btn primary" target="_blank" rel="noopener">Open in Maps</a>
+    <a id="shareBtn" class="btn accent" href="#">Share route</a>
+  </div>
+  <button id="homeBtn" class="link-btn">Back to home</button>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="screen">
+  <header class="top"><button id="closeSettings" class="icon-btn" aria-label="Close">‹</button><span class="sub">Settings</span></header>
+  <label class="field">Your name<input id="riderName" placeholder="Rider name"></label>
+  <div class="field-title">Emergency contacts (up to 3)</div>
+  <div id="contactRows"></div>
+  <label class="field">Cancel countdown (seconds)<input id="countdownSec" type="number" min="10" max="60"></label>
+  <button id="saveSettings" class="btn primary">Save</button>
+  <p class="hint">Saved only on this phone. Nothing is sent to any server.</p>
+</section>
+
+</div>
+<script src="detector.js"></script>
+<script src="ranker.js"></script>
+<script src="hospitals.js"></script>
+<script src="demo-logs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
